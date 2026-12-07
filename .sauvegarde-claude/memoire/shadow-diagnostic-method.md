@@ -21,3 +21,5 @@ The user's multimeter is manual-ranging and reads millivolts in diode mode. Its 
 **Why:** the user asked for this explicitly; earlier unstructured measurements did not validate anything, and the Power Driver was already damaged several times. Finding parts from designators alone was hard for them.
 
 **How to apply:** start each session by reading `journal-diagnostic-the-shadow.md` (project root) and the `docs/` and `photos/` folders next to it (manual pages, A-12697 schematic, user photos); update the journal after each significant step (measurement table, hypothesis status, next step). The manual's fuse table swaps F104 and F105 (the Power Driver schematic is right: F104 → J107-2 Red-Brown, F105 → J107-3 Red-Black) and its solenoid table has errors (Sol 08 is on Red-Black), so map coil supplies by measurement.
+
+- Annotated images: send them with SendUserFile (display render). A markdown image link `![...](photos/...)` does not show for the user (seen 2026-11-05).

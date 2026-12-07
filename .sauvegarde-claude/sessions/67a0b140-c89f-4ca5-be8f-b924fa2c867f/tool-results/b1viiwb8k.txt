@@ -1,0 +1,222 @@
+## 5. Hypothèses
+
+### 5.1 Symptôme : Sol 01 collée
+
+| ID | Hypothèse | Arguments | Test discriminant | Statut |
+|---|---|---|---|---|
+| H1 | Q82 (TIP36C) en court-circuit émetteur-collecteur | Cause la plus fréquente d'une bobine collée dès l'allumage | Test de Q82 sur la PD, hors tension | **Quasi confirmée** (M4 : J130-1 à ≈ 0 Ω de la masse sur la PD). Reste à départager Q82 et un pont de soudure ou une piste : dessouder une patte de Q82 |
+| H2 | Q81 (TIP102), Q71 (2N5401) ou pont de soudure dans l'étage | Mêmes effets ; réparations récentes sur la carte | Test des composants, inspection à la loupe | En attente. Pont de soudure entre les pattes émetteur et collecteur de Q82 (voisines) compatible avec M2–M4 ; Q81 ou Q71 en défaut ne donneraient pas 4,5 Ω hors tension (chute de jonction de Q82, lecture de centaines d'ohms), mais peuvent coexister |
+| H3 | Fil Violet-Marron (J130-1 → bobine) à la masse dans le faisceau | Alimenterait la bobine indépendamment de la PD | **M1** | **Écartée en l'état** (M3 : aucun fil Sol 1–8 à la masse, J130 débranché). Défaut intermittent non exclu |
+| H4 | Sortie de U5 (74LS374) endommagée ou blanking défaillant | Peu probable si la bobine colle avant la fin du démarrage | Chronologie à l'allumage (LED D19) ; test sur banc plus tard | Inutile pour expliquer O1 (M4) ; reste une cause possible de la destruction de Q82 (§5.4, K4) |
+| H5 | Blocage mécanique du plongeur | L'utilisateur décrit un maintien magnétique | Plongeur libre hors tension | Inutile pour expliquer O1 (M4) ; plongeur à contrôler quand même (Phase A) |
+| H6 | Pièce de remplacement de mauvais type (même boîtier, même brochage) dans l'étage Sol 01 : 2N5551 (NPN) au lieu de 2N5401 en Q71 ; TIP107 (PNP) au lieu de TIP102 en Q81 ; TIP35C (NPN) au lieu de TIP36C en Q82 ; TIP36 ou TIP36A en Q82 (tenue 40 / 60 V, insuffisante sur le 50 V) | D'après le schéma (feuille 3) : un NPN en Q71 conduit par sa jonction base-collecteur dès que R134 tire sa base au +5 V, donc pendant le blanking et chaque fois que la bobine devrait être au repos, et il commande Q81 ; un TIP107 en Q81 tire la base de Q82 à la masse par sa diode interne collecteur-émetteur ; un TIP35C en Q82, polarisé à l'envers, relie la bobine à la masse par ses jonctions ; un TIP36/36A peut conduire partiellement. Dans chaque cas, Q82 peut conduire dès la mise sous tension, sans commande, avec un fort échauffement. Pertinente seulement si cet étage a été touché lors des réparations | Lecture des marquages de Q71, Q81, Q82 (sans mesure) | **Écartée pour Q82** (O6 : TIP36C ST d'origine). Reste ouverte pour Q81 et Q71 : un TIP107 en Q81 ou un 2N5551 en Q71 aurait 
+
+### 5.2 Risques pour une PD réparée (à éliminer avant reconnexion)
+
+| ID | Risque | Contrôle prévu | Statut |
+|---|---|---|---|
+| R1 | Bobine en court-circuit (spires), surtout la Sol 01 si elle a chauffé | Résistance de chaque bobine, comparaison entre bobines identiques | À faire |
+| R2 | Diode de bobine inversée ou en court-circuit | Inspection, test | À faire |
+| R3 | Fil de commande en contact avec le 50 V ou avec un autre fil de commande | Mesures croisées | À faire |
+| R4 | Lignes 50 V (Rouge-Marron, Rouge-Noir, Rouge-Orange, Rouge-Gris Fliptronic) à la masse ou en contact avec le 20 V, 12 V, 5 V, la GI, les matrices lampes ou contacts, notamment au mini-playfield | Mesures d'isolement, inspection | Masse : aucun chemin bas en l'état (M3), sous réserve de l'état des fusibles F101–F104. Autres tensions : à faire |
+| R5 | Tieback J122-5 / J126-11 non relié au Rouge-Orange | Continuité | **Écarté** (M12 : 0,5 Ω sur les deux) |
+| R6 | Fusibles non conformes (calibre, type), porte-fusibles abîmés | Inventaire | F105 et F104 conformes (O7, O10) ; autres fusibles et état des clips à faire |
+| R7 | Dégâts résiduels sur la PD (TIP36C, TIP102, 2N5401, diodes D5–D12 et D17–D32, BR3, ponts de soudure, composants remplacés mal orientés) | Contrôle sur banc | **Confirmé** : sortie Sol 01 en court-circuit (M3, M4). Sorties Sol 02–08 sans court-circuit, diodes D25–D32 saines (M4, M5bis). Reste : Q81, Q71, résistances de l'étage, autres groupes |
+| R8 | Dégâts collatéraux ailleurs (CPU et matrice contacts, cartes optos, carte moteur A-16120, Fliptronic II) | À évaluer selon les résultats | À faire |
+
+### 5.3 Bip TP6 ↔ masse, PD branchée (O2)
+
+[DOC] Sur la PD, le bus 50 V (TP6 : BR3 → C8 100 µF 150 V → R260 10 kΩ → F101–F105) ne rejoint la masse que par R260. Les sorties saines ne conduisent pas quand la pointe rouge (+) est sur TP6. Un bip signifie donc une résistance de quelques ohms à quelques dizaines d'ohms (seuil propre au multimètre), sauf bip bref de charge de C8.
+
+| ID | Chemin possible | Lecture M2 attendue | Test suivant |
+|---|---|---|---|
+| C1 | Aucun défaut : bip bref dû à la charge de C8 | Valeur qui monte puis se stabilise vers 10 kΩ | — |
+| C2 | Bobine du groupe Sol 1–8 dont la sortie est à la masse : Q82 (ou Q80, Q78…) en court-circuit, pont de soudure, ou fil Violet-xxx à la masse. Cohérent avec O1 | Résistance d'une bobine (≈ 3–5 Ω pour une AE-23-800 : Sol 01, 07, 08) | Débranchement de J130 (M3) |
+| C3 | Même chose sur un autre réseau (F101/F102 flippers, F104 Sol 9–16, F103 Sol 24–25) | Résistance de la bobine concernée | Retrait des fusibles un par un |
+| C4 | Fil d'alimentation 50 V à la masse dans le faisceau (Rouge-Orange : voir H-hist ; ou Rouge-Marron, Rouge-Noir, flippers) | ≈ 0 Ω | Retrait des fusibles un par un |
+| C5 | Défaut sur le bus 50 V de la PD (C8, BR3, pont de soudure, piste) | ≈ 0 Ω, persiste avec F101–F105 retirés | Contrôle sur banc |
+
+Hors tension, une pièce de mauvais type (H6) ne donne pas à elle seule une lecture basse et stable : ses jonctions ne conduisent qu'avec une chute de tension. Une lecture de quelques ohms désigne plutôt une pièce réellement en court-circuit (H6 peut en revanche avoir détruit Q82) ou un fil.
+
+**Après M2 (4,5 Ω)** : C1 écartée. C4 et C5 peu probables (un court-circuit direct donnerait moins de 1 Ω, sauf liaison elle-même résistive). Restent C2 et C3, éventuellement plusieurs chemins en parallèle (par exemple deux bobines d'environ 9 Ω). Sous tension, ce chemin ferait passer de l'ordre de 50 V / 4,5 Ω ≈ 11 A : **aucune remise sous tension tant qu'il existe**.
+
+**Après M3 (10 kΩ, J130 débranché)** : C2 confirmée, côté PD : le seul chemin passait par une sortie Sol 1–8 de la PD (ou par le contact du connecteur J130 lui-même). C3, C4 et C5 écartées en l'état, sous réserve que F101–F104 soient en place et intacts (une branche dont le fusible est grillé ou absent n'est pas reliée à TP6, donc pas testée). La sortie fautive n'a pas sa diode de roue libre (D25–D32) en court-circuit, sinon TP6 resterait relié à la masse J130 débranché. Ces mesures ne couvrent ni les liaisons vers les autres tensions, ni les bobines (spires, diodes), ni les défauts intermittents.
+
+### 5.4 Pourquoi la sortie Sol 01 a-t-elle lâché ? (cause racine)
+
+Remplacer Q82 sans trouver la cause risque de le détruire de nouveau. Aucune piste n'est prouvée.
+
+| ID | Cause possible | Arguments | Test | Statut |
+|---|---|---|---|---|
+| K1 | Diode de la bobine Sol 01 montée à l'envers | Supposait une diode sur la bobine | Inspection | **Écartée** : en WPC, les bobines des sorties 1–16 n'ont pas de diode, la protection est D32 sur la PD (saine) ; aucune diode sur la bobine (O12) |
+| K2 | Bobine Sol 01 aux spires en court-circuit (courant excessif) | ≈ 4,0 Ω avec fils et fusible : pas d'indice fort. Mais conséquence possible (et non seulement cause) : bobine restée alimentée plusieurs secondes à plusieurs ampères (O7) | Mesure directe aux cosses, comparaison avec Sol 07 et Sol 08 ; aspect de l'enveloppe | M6bis : ≈ 4 Ω (bobine + câblage + fusible) contre ≈ 4,5 Ω pour la Sol 08 ; M8 : ≈ 4 Ω aux cosses ; O12 : c'est bien la Sol 01. **Écartée** |
+| K3 | Pièce de mauvais type ou pont de soudure lors d'une réparation (H6, H2) | Réparations antérieures sur la carte | O4 (marquages), inspection des soudures | Q82 d'origine (O6) ; Q81 et Q71 vraisemblablement d'origine (O9) ; restent les soudures côté cuivre et la confirmation sur banc. Peu probable |
+| K7 | D32 (diode de roue libre de Q82 sur la PD) montée à l'envers lors d'une réparation : à chaque commande, elle court-circuite le 50 V à travers Q82 | E4 : une diode de la PD a été remplacée, repère inconnu | M5, broche 1 | **Écartée** (M5bis : D32 conduit de la broche 1 vers le 50 V, donc bien orientée) |
+| K4 | Sortie commandée trop longtemps : U5, Q71, Q81, blanking, CPU (H4) | Souvenir de transistors qui chauffaient (E5) | Banc (Q81, Q71) ; à la remise sous tension progressive, sorties surveillées bobines débranchées | En attente : **principale piste restante** avec K8 |
+| K9 | Lien avec le court-circuit qui faisait fondre F103 (question de l'utilisateur) | D'après le schéma, Q82 n'est pas dans le circuit de F103 : la Sol 01 est sur F104, D32 se referme sur le bus 50 V principal, la commande (U5, Q71, Q81) est en +5 V. Une simple mise à la masse de la ligne Rouge-Orange charge le 50 V et fait fondre F103 (et force le courant des flashers dans les diodes de tieback, H-hist), sans faire passer de courant dans Q82. Deux scénarios rendraient le lien possible : (a) contact entre le fil Violet-Marron (ou la bobine Sol 01) et la ligne F103 : chaque lancement aurait court-circuité cette ligne à travers Q82, d'où F103 fondu et Q82 surchauffé ; (b) court-circuit qui aurait porté le 50 V sur un fil basse tension (lampes, contacts) et abîmé la commande de Q82 (U5, Q71, Q81), qui l'aurait laissé conduire. Un 50 V sur un fil de lampe expliquerait aussi les pilotes de lampes illuminés (E5) | (a) aujourd'hui absent (M7 : Violet-Marron sans contact avec F101–F103, au repos) ; (b) banc (Q81, Q71) et remise sous tension. Questions : où était le court-c
+| K8 | Défaillance du TIP36C d'origine par usure (bobine de lancement puissante, ≈ 12 A en impulsion, très sollicitée) | Q82 d'origine, de 1994 (O6) ; aucune cause trouvée côté machine | Par élimination ; Q82 testé hors circuit | Plausible |
+| K5 | F105 de calibre trop élevé, qui a laissé durer le courant (≈ 10 A) | F105 difficile à retirer (O3) : a-t-il chauffé ? | Lecture du marquage (Q7) | **Écartée** (O7 : F105 313 3A 250V ; O10 : F104 BUSS MDL 3A ; tous deux temporisés, conformes). C'est F104 qui alimentait la Sol 01 |
+| K6 | Fil Violet-Marron en contact avec un 50 V : court-circuit franc dès la mise en conduction | — | M6bis, M7 | **Écartée** : avec F104 et F105 retirés, Violet-Marron ↔ TP6 = OL, donc aucun contact avec les réseaux F101–F103 ni le bus ; il ne rejoint le 50 V que par sa bobine (≈ 4 Ω, F104) |
+
+### 5.5 Pourquoi les Sol 01 et 07 sont-elles sur F104 ? (question de l'utilisateur : défaut électrique ou erreur du manuel ?)
+
+Faits mesurés : Sol 01 et Sol 07 sur le réseau de F104, Sol 08 sur celui de F105 (M6, M7) ; Sol 01 ↔ clip côté charge de F105 = OL pendant que Sol 01 ↔ clip côté charge de F104 ≈ 4 Ω. **Les deux réseaux sont donc séparés** : un court-circuit entre les lignes de F104 et de F105 les aurait réunis, et la Sol 01 aurait aussi donné ≈ 4 Ω vers F105. De plus, deux lignes 50 V issues du même bus par deux fusibles identiques sont au même potentiel : un contact entre elles ne ferait passer aucun courant de défaut.
+
+| ID | Explication | Danger pour la PD | Test discriminant |
+|---|---|---|---|
+| A1 | Tableau ou brochage du manuel faux | Aucun | Par élimination de A2–A4 |
+| A2 | Fiche J107 du faisceau re-brochée ou remplacée avec deux positions inversées | Aucun (même tension, fusibles identiques) | Couleur du fil à chaque position de la fiche J107 |
+| A3 | Réparation de la PD avec fil de pontage ou piste refaite qui relie F104 et F105 aux mauvaises broches de J107 (historique de réparations, E4–E6) | Indirect : signe d'une réparation à contrôler | Continuité clip côté charge de F104 / F105 ↔ broches de l'embase J107 de la PD ; recherche de fils de pontage, pistes coupées |
+| A4 | Révision de carte différente du schéma consulté (A-12697-1 contre carte -3) | Aucun | Comme A3 ; comparaison avec la sérigraphie |
+| A5 | Fil d'alimentation de la Sol 01 raccordé à une autre ligne dans le faisceau (modification) | Aucun en soi | Couleur du fil d'alimentation de la Sol 08 et des bobines voisines ; suivi du Rouge-Marron |
+
+Conséquence pratique : quelle que soit l'explication, la répartition réelle des bobines entre fusibles doit être établie par la mesure (checklist, phase B) et non lue dans le manuel.
+
+Après O13 (si la Sol 08 est bien en Rouge-Noir) : les couleurs sont inversées par rapport au brochage du manuel (Rouge-Marron sur F104, Rouge-Noir sur F105) et le groupe Sol 1–8 n'est pas sur une seule couleur. A5 (une seule bobine raccordée ailleurs) devient peu probable ; M9 départagera A1 (manuel), A2 (fiche J107) et A3/A4 (carte).
+
+**Résolu (M9a, O15, relecture du schéma)** : la carte suit son schéma (F104 → J107-2, F105 → J107-3), la fiche J107 suit le brochage du manuel (2 Rouge-Marron, 3 Rouge-Noir). C'est le tableau des fusibles du manuel qui inverse F104 et F105 : **A1 retenue**, aucun défaut électrique. Écart restant, sans danger : Sol 08 sur Rouge-Noir au lieu de Rouge-Marron (tableau des solénoïdes du manuel).
+
+## 6. Hypothèse sur l'historique (non prouvée)
+
+**H-hist** : une mise à la masse du Rouge-Orange 50 V (ou d'un fil lié à Sol 24/25) aurait fait fondre F103 et forcé le courant des flashers à travers les diodes tieback (D5–D12), dont l'une aurait brûlé. Compatible avec E1, E2 et E4 ; rien ne la prouve à ce stade. Elle n'explique pas, à elle seule, la Sol 01 collée (autre fusible, autre étage).
+
+**H-hist2** (25/10/2026, après M6) : si la bobine Sol 01 est en réalité alimentée par **F103** (Rouge-Orange) et non par F105, c'est F103 qui a dû encaisser le courant de la Sol 01 collée par Q82 en court-circuit, ce qui expliquerait le souvenir « F103 sautait » (E2) et l'état impeccable de F105 (O7). Hypothèse non prouvée : à tester (M6bis, puis identification du fusible). **Renforcée par M6bis** : la Sol 01 n'est effectivement pas sur F105 ; reste à savoir si c'est F103 (M7). **M7 : c'est F104, pas F103.** Variante H-hist2' : le fusible qui sautait était F104 (souvenir E2 imprécis) ; F104 alimente la Sol 01 (et toute la ligne Rouge-Marron) ; le Mini Kicker (Sol 15) serait sur F105 (Rouge-Noir), à confirmer. À rapprocher de l'état de F104 (O10).
+
+## 7. Checklist avant reconnexion de la PD
+
+**Phase 0 — Sécurité et état initial**
+- [ ] Cordon secteur débranché ; PD entièrement débranchée ; connecteurs photographiés.
+- [ ] Inventaire des fusibles (calibre, type, état) comparé au §3.2.
+
+**Phase A0 — Court-circuit 50 V ↔ masse constaté PD branchée (O2) : prioritaire**
+- [x] M2 : résistance TP6 ↔ TP5 = 4,5 Ω (4,6 Ω sur la vis de masse).
+- [x] M3 : débranchement de J130 → 10 kΩ : le chemin passait par une sortie Sol 1–8 de la PD.
+- [x] M4 : broche 1 (Sol 01, Q82) à 0,5 Ω de la masse, pointes comprises ; broches 2 et 4–9 entre 155 et 200 kΩ (normal).
+
+**Phase A — Circuit de la Sol 01**
+- [x] M1 : isolement J130-1 (Violet-Marron) ↔ masse : couvert par M3 (masse de la PD et vis de masse au même potentiel, M2).
+- [ ] Résistance de la bobine Sol 01 (J130-1 ↔ J107-2), comparée à Sol 07 et Sol 08.
+- [ ] Isolement J107-2 (Rouge-Marron) ↔ masse.
+- [ ] **Prioritaire** (cause possible de la destruction de Q82, K1) : inspection de la bobine Sol 01 : diode (sens, état), cosses, enveloppe brûlée, fils et connecteurs (J107-2, J130-1) ayant chauffé.
+- [ ] Plongeur libre, ressort de rappel efficace.
+
+**Phase B — Toutes les sorties bobines**
+- [ ] **Cartographie réelle des alimentations** : pour chaque sortie, vérifier par mesure à quel fusible (clip côté charge) sa bobine est reliée. Le tableau du manuel est faux au moins pour la Sol 01 (sur F104, pas F105) et la Sol 07.
+- [ ] Isolement par rapport à la masse, **réseau par réseau** : PD débranchée, chaque alimentation 50 V forme un seul circuit avec ses bobines et leurs fils de commande (environ un réseau par fusible 50 V ; M1 couvre déjà Sol 1–8). Fil par fil seulement si une bobine est coupée ou si un défaut apparaît.
+- [ ] Résistances de toutes les bobines, sous forme de tableau (comparaison entre références identiques). **Sol 1–8 : fait (M10). Sol 9–16 : fait (M11). Sol 24–25 : fait (M12).** Restent les flippers et Sol 35–36 (Fliptronic II).
+- [ ] Contrôle global, toutes fiches de sorties débranchées et fusibles F103–F105 retirés : clips côté charge F103 ↔ F104 ↔ F105 deux à deux → OL attendu (un fil de commande qui toucherait une autre ligne 50 V donnerait la résistance d'une bobine).
+- [ ] Diodes des bobines (sens, état).
+- [x] Continuité du tieback : J122-5 et J126-11 reliés au Rouge-Orange (M12, 0,5 Ω).
+- [ ] Réseau flashers 20 V (Rouge-Blanc ; Sol 17, 18, 21–23, 26–28) et sorties vers la carte moteur (Sol 19, 20).
+- [ ] Fliptronic II : bobines de flippers, Sol 35 Magnet, Sol 36 Single Drop Down.
+
+**Phase C — Courts-circuits entre domaines de tension**
+- [ ] Lignes 50 V ↔ 20 V, 12 V, 5 V, GI, rangées et colonnes lampes, matrice contacts.
+- [ ] **Matrice lampes (priorité relevée par E5)** : rangées et colonnes (fiches J133–J138 du faisceau) ↔ masse, ↔ lignes 50 V et 20 V, et entre elles hors chemin normal des ampoules ; méthode courte à préparer avec images annotées.
+- [ ] Inspection visuelle du faisceau au mini-playfield (Mini Kicker mobile, Mini Drop Bank, carte optos), aux drop targets, aux zones de passage et de charnière.
+- [ ] Connecteurs du faisceau côté 50 V et sorties bobines (J102, J107, J130, J127, J126, J122) : alvéoles noircies, détendues ou mal serties. Fiche J130 : dépôts bruns côté positions 9 à 5 (O8) ; regarder la face des contacts, surtout la position 1 (la bobine collée y a fait passer plusieurs ampères), et tester au nettoyage (résidu qui part, ou plastique bruni).
+
+**Phase D — Power Driver (sur banc)**
+- [ ] En premier, sans mesure : marquages de Q71, Q81, Q82 et de toutes les pièces remplacées (référence exacte et orientation, H6) → **O4 en cours**.
+- [ ] Dessouder une patte de Q82 (émetteur) : si le court-circuit J130-1 ↔ masse disparaît → Q82 ; s'il reste → pont de soudure ou piste. Tester Q82 hors circuit.
+- [ ] Q82, Q81, Q71, D32 ; toutes les sorties TIP36C et TIP102 vers la masse.
+- [ ] Diodes D5–D12 (tieback : M12 n'a vérifié que les **deux fils** du faisceau qui les relient au 50 V, pas les huit diodes) et D17–D32 (roue libre Sol 1–16) ; **D25–D32 : OK** (M5, M5bis) ; restent D5–D12 et D17–D24. La diode remplacée de E4 est probablement parmi elles : à identifier.
+- [ ] **Pilotes de la matrice lampes Q83–Q98 et leurs résistances** (zone au-dessus de J133–J138, E5) : test en mode diode, valeurs des résistances, traces de chauffe.
+- [ ] BR3, C8/R260, porte-fusibles ; embases (broches, soudures fissurées) ; ponts de soudure.
+- [ ] Zone des « points lumineux » (E5).
+
+**Phase E — Remise sous tension progressive (protocole à définir le moment venu)**
+- [ ] Remontage du panneau afficheur : fil de terre vert-jaune du panneau rebranché ; nappe de l'afficheur (bande rouge = broche 1) et connecteur d'alimentation haute tension de l'afficheur rebranchés dans le bon sens, sans décalage d'une broche (un décalage peut détruire l'afficheur ou le contrôleur DMD à l'allumage).
+- [ ] Tous les connecteurs débranchés pendant le diagnostic (J130, J107, …) rebranchés dans le bon sens, d'après les photos.
+  - 25/10/2026 : nappe de l'afficheur débranchée puis rebranchée par l'utilisateur ; vérifiée sur photo (`photos/2026-10-25_panneau-afficheur-avant-depose.jpg`) : fiche entièrement dans le cadre noir du connecteur, centrée, ergot de détrompage dans l'encoche, bande rouge cohérente. Enfoncement complet à confirmer ; à revérifier au remontage du panneau.
+- [ ] Première mise sous tension sans fusibles ni connecteurs bobines ; vérification des tensions et du blanking ; réintroduction progressive.
+
+### Réparation au banc : précautions (l'utilisateur craint de décoller des pistes)
+
+- Station de soudage réglable (≈ 330–350 °C avec de la soudure au plomb, un peu plus pour les grosses pastilles), panne tournevis de 2–3 mm (une panne trop fine oblige à chauffer plus longtemps), flux, tresse à dessouder et pompe ; idéalement un pistolet à dessouder.
+- Transistors à remplacer (Q82, et Q81 si besoin) : **couper les pattes au ras du boîtier côté composants**, puis retirer chaque patte séparément au fer et à la pince, sans jamais tirer sur une patte tant que la soudure n'est pas entièrement fondue.
+- Rafraîchir d'abord chaque soudure avec un peu de soudure neuve et du flux ; chauffer 3 à 5 s au plus par pastille, laisser refroidir entre deux essais ; ne pas appuyer ni frotter la panne sur la pastille.
+- S'entraîner une demi-heure sur une vieille carte électronique avant de toucher la PD.
+- Une pastille décollée se répare (fil de pontage vers le point suivant de la piste) ; ce n'est pas irrémédiable.
+- Le travail sur la carte peut être confié à un réparateur ; les contrôles côté machine, objectif principal, ne demandent aucune soudure.
+
+## 8. Prochaine étape (reprise de la prochaine séance)
+
+**À faire plus tard, à la demande de l'utilisateur :** expliquer simplement le fonctionnement de la Power Driver (alimentations, étages de sortie). Mis de côté le 01/11 pour se concentrer sur M13.
+
+**Fait (01/11/2026) — M14bis : caractériser la lecture variable TP7 ↔ TP5.** Confirmer d'abord l'état de la machine. Pointe rouge sur TP7, noire sur TP5 ; calibre noté ; mains hors des fils et de la carte. Relever la valeur de départ, la valeur au bout de ≈ 30 s et le sens de variation (monte régulièrement, baisse, saute). Repères : `photos/plan-PD_TP7-TP5-C11_zoom.png`.
+
+1. **M13 — Contrôle global entre lignes d'alimentation** (hors tension ; J107 branché ; fiches J130, J127, J126, J122 débranchées ; F104, F105 retirés ; **retirer aussi F103**). Repères : `photos/plan-PD_M13_clips-F103-F105_TP7.png`. Clips du haut A = F103, B = F104, C = F105 : A ↔ B, A ↔ C, B ↔ C, puis A, B, C ↔ TP7 (+20 V) → OL attendu partout ; facultatif : C ↔ TP5 en déplaçant le chariot du Mini Kicker. Quelques ohms ou moins → un fil d'une ligne touche une autre ligne, à localiser.
+2. **Matrice lampes : méthode préparée le 01/11/2026.** Contexte E5 : transistors illuminés dans la zone des pilotes de lampes, au-dessus du groupe J133–J138.
+   - **Schéma, feuille 2 :**
+     - 8 rangées pilotées par les TIP102 Q83–Q90, avec une résistance d'émetteur de 0,22 Ω 1 W (R150–R153, R172–R175) et une protection contre les surintensités (un LM339 force l'entrée S, preset, de la bascule 74LS74 : /Q passe à 0 et le TIP102 se bloque ; seuil ≈ 1,4 V / 0,22 Ω ≈ 6,4 A — corrigé le 10/11, voir S3-SCH) ;
+     - 8 colonnes pilotées par les TIP107 Q91–Q98, alimentées en +18 V et **sans protection** ;
+     - le courant va de la colonne à la rangée, en passant par la lampe et sa diode.
+   - **Manuel p. 3-29 : sur The Shadow, J133 et J137 ne sont pas utilisés.**
+     - **J135 = rangées du plateau** : 1 Rouge-Marron (R1), 2 Rouge-Noir (R2), 3 détrompeur, 4 Rouge-Orange (R3), 5 Rouge-Jaune (R4), 6 Rouge-Vert (R5), 7 Rouge-Bleu (R6), 8 Rouge-Violet (R7), 9 Rouge-Gris (R8).
+     - **J138 = colonnes du plateau** : 1 Jaune-Marron (C1), 2 Jaune-Rouge (C2), 3 Jaune-Orange (C3), 4 Jaune-Noir (C4), 5 Jaune-Vert (C5), 6 Jaune-Bleu (C6), 7 Jaune-Violet (C7), 8 détrompeur, 9 Jaune-Gris (C8).
+     - Caisse : J134-7/8/9 (rangées 6 à 8) et J136-3 (colonne 8).
+     - ⚠️ Les rangées 1 à 3 portent les **mêmes couleurs** que les alimentations de bobines : Rouge-Marron (F104), Rouge-Noir (F105), Rouge-Orange (F103).
+   - **Repères :** `photos/plan-PD_lampes_J135-J138-TP5.png`, `photos/plan-PD_lampes_J133-J138_zoom.png`.
+   - **Conditions :**
+     - hors tension ;
+     - fiches J135 et J138 débranchées, après une photo (J133 et J137 sont vides : ne pas s'y tromper au rebranchement) ;
+     - J134, J136 et J107 branchés ;
+     - F103 à F105 retirés.
+   - **L1 :** mode diode, pointe noire sur TP5 (masse), pointe rouge sur chaque contact de la fiche J138 (positions 1 à 7 et 9). OL attendu.
+     - ≈ 0 V : la colonne touche la masse (son TIP107 risquerait de griller).
+     - ≈ 0,4–0,7 V : une rangée touche la masse ; on la voit à travers une lampe.
+   - **L2 :** même geste, pointe noire dans le clip du haut A (F103), puis B (F104), puis C (F105). OL attendu.
+     - ≈ 0 V : la colonne touche cette ligne 50 V.
+     - ≈ 0,4–0,7 V : une rangée touche cette ligne, vue à travers une lampe.
+   - **Principe :** depuis une colonne, le multimètre atteint toutes les rangées à travers les lampes et leurs diodes. Il est donc inutile de sonder J135. Pour les rangées, la couverture dépend des ampoules, mais les 8 colonnes la garantissent.
+   - **Non couvert pour l'instant :**
+     - courts-circuits rangée–colonne et diodes de lampes en court-circuit : les rangées sont protégées par la carte, et ces défauts se verront au test des lampes à la remise sous tension ;
+     - contacts avec la GI ;
+     - lampes de la caisse.
+   - **Au banc :** Q83–Q98, les résistances de 0,22 Ω et la protection LM339.
+   **Statut (01/11/2026) :** L1, L1bis, L2 (A, B, C) et L2-20 V sont OL. Le faisceau de la matrice du plateau est validé.
+2bis. **GI : méthode préparée le 01/11/2026.**
+   - **Schéma, feuille 1 :** 5 circuits.
+     - Chaque circuit part du transformateur par J115, passe par un fusible (F106 à F110), alimente les ampoules par la broche 7 à 11 de J120/J121, puis revient par la broche 1 à 6.
+     - Le retour passe par un triac SC141 (Q10, Q12, Q14, Q16, Q18), commandé par un 2N5401 depuis le VCC.
+     - J115-1 porte « GND REF » (schéma).
+   - **Manuel p. 3-28 :**
+     - J115 : fils du transformateur, à 6,8 V alternatifs ; J115-1 est le fil Jaune-Blanc.
+     - J120 (plateau) : retours 3 Jaune et 5 Vert ; alimentations 9 Blanc-Jaune et 10 Blanc-Vert.
+     - J121 (« insert ») : retours 1 Marron, 2 Orange, 6 Violet ; alimentations 7 Blanc-Marron, 10 Blanc-Vert, 11 Blanc-Violet.
+     - J119 (vers A-17051-1) : 1 Blanc-Violet, 3 Violet.
+   - **G1 :** en ohms (calibre 200 Ω), pointe noire sur TP5, pointe rouge sur un clip de chaque fusible F106 à F110, fusibles en place (`photos/plan-PD_GI_F106-F110_TP5.png`).
+     - Valeur basse (≈ 0,5–2 Ω) : la GI est reliée à la masse par le transformateur. Dans ce cas, un contact GI ↔ matrice aurait été vu en L1, un contact GI ↔ 50 V en M3, un contact GI ↔ 20 V en M14 : tous ces cas sont déjà écartés.
+     - OL : ce circuit est flottant et doit être contrôlé directement.
+   - **Hors de portée du multimètre :** un court-circuit entre l'aller et le retour d'un même circuit, car les ampoules froides font déjà presque 0 Ω. Ce cas est protégé par les fusibles et sera surveillé à la remise sous tension.
+   - **G2 :** examen visuel des connecteurs de la GI (J115, J120, J121, J119, côté carte et côté fiches), souvent brûlés sur les cartes WPC.
+3. Flippers et Sol 35–36 (Fliptronic II).
+4. Réparation de la PD au banc : Q82 (TIP36C), contrôle de Q81, Q71, R123–R125 ; diodes D5–D12 (tieback) et D17–D24 ; pilotes lampes ; soudures ; zone des « points lumineux ».
+5. Phase E : protocole de remise sous tension progressive.
+
+## 9. Questions en suspens
+
+1. La PD est-elle actuellement déposée ? Quels composants ont été remplacés (repères Q…, D…), et par quelles références exactes ?
+2. Au dernier allumage : combien de temps la bobine est-elle restée collée ? F105 a-t-il fondu ? Le jeu démarrait-il normalement (écran, sons, LED D20 clignotante) ?
+3. Quelle diode a brûlé (repère) et quel court-circuit a été corrigé (où) ?
+4. Chronologie : la Sol 01 collait-elle déjà avant les dernières réparations de la carte, ou seulement après ?
+5. Photo de la zone des « points lumineux ».
+6. O2 et M2 : le cordon était-il débranché pendant les mesures ? Résistance des pointes ?
+7. Quels fusibles sont actuellement en place, absents ou grillés ? (F101–F104 conditionnent la portée de M3 ; calibre réel de F105.)
+9. (Résolu, M9a) Le Rouge-Marron est alimenté par F104 d'après le schéma de la PD lui-même ; c'est le tableau des fusibles du manuel qui inverse F104 et F105. Sol 08 sur Rouge-Noir (O13) : écart avec le tableau des solénoïdes, a priori une de ses erreurs connues.
+8. M5bis : pointe noire sur TP6 ou sur un clip de F105 ? (Si TP6 : les cathodes D25–D32 sont sur le bus de TP6, et M5 avait été fait pointes inversées.)
+10. (10/11, [ANALYSE] à vérifier) **La protection des rangées peut-elle se déclencher avant que le TIP102 ne chauffe ?** La base de Q86 est pilotée par /Q de U11B (74LS74) à travers R160, 1 kΩ (S3-SCH). Avec des valeurs typiques citées de mémoire (sortie haute d'un 74LS ≈ 3,4 V ; VBE d'un TIP102 ≈ 1,5 à 1,9 V ; gain ≈ 1 000 à 4 000), le courant d'un TIP102 sain plafonnerait vers 1 à 4 A. Pour atteindre le seuil d'environ 6,4 A (1,4 V sur R153, si la référence est bien de 1,4 V), il faudrait un gain de l'ordre de 10 000 ou plus. Si c'est juste, un court-circuit rangée–colonne mettrait un Q86 neuf en régime linéaire (≈ 16 V × quelques ampères à chaque balayage de la colonne concernée) : il chaufferait sans que la protection se déclenche, ou trop tard. **Conséquences pour l'évaluation des risques :** ne pas compter sur cette protection pour sauver un Q86 neuf ; la vraie garantie est l'absence de court-circuit rangée–colonne (S3-L3, S3-L4 : aucun trouvé) ; garder des TIP102 de réserve (10 en stock). **Indice, non preuve, sur le sens du balayage :** 
+## 10. Documentation et sources
+
+Photos de la machine dans `photos/` (nommées date_observation_sujet, par exemple `2026-10-25_O6_Q82-D32-J130.jpg`).
+
+Copies locales dans `docs/` : `manuel-the-shadow/` (pages du manuel), `schema-power-driver/` (schéma A-12697-1 et extraits agrandis), `theorie-wpc/` (manuel de théorie WPC).
+
+- Manuel *The Shadow* 16-50032-101 (nov. 1994), **PDF complet reconstitué le 01/11/2026** : `docs/manuel-the-shadow/manuel-The-Shadow_16-50032-101_complet.pdf` (183 pages, images `mobile/pageNNNN_i2` du livre en ligne). Version en ligne : https://www.planetarypinball.com/reference/gamemanuals/The_Shadow_Bly/files/assets/basic-html/toc.html
+- Schéma Power Driver A-12697-1 (16-9057, rév. 6) : https://pinwiki.com/wiki/index.php/File:WPC_power_drive_board.pdf. La -3 diffère au moins par la zone relais flippers (« NOT USED IN A-12697-3 »).
+- Théorie WPC 16-9289 : https://planetarypinball.com/reference/partsmanuals/WMS_Schematic_WPC_16-9289/files/assets/seo/page32.html
+- PinWiki *The Shadow* : https://pinwiki.com/wiki/index.php/The_Shadow
+- PinWiki, réparation des PD WPC (Leon Borre) : https://pinwiki.com/wiki/index.php/Leon_Borre_Williams_WPC_and_WPC-95_Driver_Board_Repair
+- PinWiki *Terminator 2* (tieback) : https://pinwiki.com/wiki/index.php/Terminator_2:_Judgement_Day
+- Résistance indicative d'une 23-800 (Marco Specialties) : https://www.marcospecialties.com/pinball-parts/090-5001-00

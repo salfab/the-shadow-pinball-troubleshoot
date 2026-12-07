@@ -84,9 +84,9 @@ Pièces comparées à la **liste des pièces A-12697-3** (manuel, p. 2-8 : `docs
 
 - [ ] Relire les marquages de chaque pièce contre les § 1.1 et 1.2, et vérifier les quantités.
 - [ ] **2N5401 CDIL** : vérifier le brochage E-B-C avant de le souder.
-- [ ] **TIP36C** : face métallique orientée comme l'ancien ; TO-247, pas de TO-220.
+- [x] **TIP36C** : face métallique orientée comme l'ancien ; TO-247, pas de TO-220. **Vérifié le 07/12** (`photos/2026-12-07_S4_TIP36C_neuf-TO-247_vs-origine-TO-218.jpg`) : ST « TIP36C GF631 CHN », boîtier **TO-247** (trou dans le plastique, dos métallique = collecteur), alors que ceux d'origine sont en **TO-218** (languette métallique apparente) ; même brochage B-C-E, même écartement (5,45 mm) → compatible. Monter le côté marqué du même côté que l'ancien Q82 (comme Q70, Q80) ; vérifier que le dos ne touche aucun voisin. « e3 » = pattes sans plomb, compatibles avec la soudure au plomb.
 - [ ] **TIP107** : bien PNP, marquage STMicroelectronics.
-- [ ] **Vishay AC01** : mesurer le corps (Ø4,3 × 11 mm) et la valeur (0,22 Ω).
+- [x] **Vishay AC01** : mesurer le corps (Ø4,3 × 11 mm) et la valeur (0,22 Ω). **Valeur vérifiée le 07/12** : 0,6 Ω avec des pointes à 0,4 Ω, soit 0,22 Ω. **Gabarit :** corps exactement de la même taille que les 0,22 Ω de la carte (comparaison côte à côte, 07/12) ; la cote Farnell de Ø4,3 mm, contre Ø6 mm annoncés pour l'original, n'a pas d'incidence visible.
 - [ ] Flux : **jamais de flux de plomberie** (eau à souder, pâte à braser pour raccords) : souvent acide, il ronge les pistes. Le stylo Stannol est sans nettoyage et sans halogène.
 - [ ] Noter les numéros de suivi et les dates de réception dans le carnet.
 

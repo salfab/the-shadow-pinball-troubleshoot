@@ -1,3 +1,3 @@
 
-## 22:21 | main
-Liste d'achats pour la réparation du flipper (The Shadow, carte Q82) mise à jour : Conrad fusionné dans les tableaux, TIP36C Reichelt (CHF 1,17) noté, plan revu en test sur carte avant commande unique, et commits `b6c2428`, `df7ce80`, `d05de6e` poussés ; le TIP36C n'est pas encore commandé et la liste finale attend la séance du jour (carte à sortir de la machine, photos des fiches à faire).
+## 20:02 | main
+Séance 4 : TIP36C neuf TO-247 vérifié (photo rangée, Q82 OK), résistance 0,22 Ω pour R153 validée avec gabarit OK, section B terminée, journal et liste de réception à jour ; soudure (section C, pont J125-9↔J126-8 en premier) reportée faute d'alcool isopropylique, et dernières modifs non poussées (`sauvegarde.ps1` à lancer).

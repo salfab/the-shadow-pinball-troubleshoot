@@ -2,3 +2,4 @@
 - [Expérience en soudure de l'utilisateur](user-soldering-experience.md) — peu expérimenté, craint de décoller des pistes : guider prudemment la réparation au banc
 - [Carnet de bord pour un article de blog](shadow-blog-work-log.md) — tenir `carnet-de-bord.md` à jour à chaque séance, pour en faire un article à la fin
 - [Sauvegarde GitHub du projet](shadow-github-backup.md) — dépôt privé salfab/the-shadow-pinball-troubleshoot ; lancer `sauvegarde.ps1` en fin de séance
+- [Éviter les blocages](shadow-avoid-blocking.md) — réponse en texte d'abord, outils ensuite ; pas de commande hors du dépôt ; images seulement si utiles, après le texte
