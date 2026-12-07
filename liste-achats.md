@@ -1,5 +1,7 @@
 # Liste d'achats — réparation de la Power Driver (A-12697-3)
 
+> **07/12/2026 : les deux colis sont reçus** (Reichelt et Farnell, signalé par l'utilisateur). Vérification à la réception (§ 3) : pas encore faite.
+>
 > **État au 17/11/2026 : tout est commandé**, chez Reichelt et chez Farnell, soit **≈ CHF 72.02** en deux colis. Reste à attendre les colis et à vérifier les pièces à la réception (§ 3).
 >
 > **Pièces défectueuses, confirmées par mesure :** Q82 (TIP36C, Sol 01), Q86 (TIP102, rangée de lampes) et R153 (0,22 Ω 1 W, coupée). Mesures : `journal-diagnostic-the-shadow.md`, § 4, lignes S3-*.
@@ -26,9 +28,9 @@ Sous-total 35.02 + port DPD 9.50 = **CHF 44.52**, TVA 8,1 % comprise (3.34), pay
 | [ ] | 2 | **GS 14P** | Support tulipe DIP-14, contacts tournés dorés | U15 et U11 | 0.21 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/socle_de_ic_14_laiton_etame-8207) |
 | [ ] | 1 | **GS 20P** | Support tulipe DIP-20, contacts tournés dorés | U5 | 0.31 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/socle_de_ic_20_laiton_etame-8213) |
 | [ ] | 5 | **KU-TR 5,0A** | Fusible 5 A temporisé, 6,3 × 32 mm, céramique | F108 + réserve | 1.33 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/fusible_g_6_3_x_32_mm_retarde_5_000_a-119403) |
-| [ ] | 10 | **LITT 0313003.HXP** | Fusible 3 A temporisé 250 V, 6,3 × 32 mm, verre | Réserve F101–F105 | 0.65 | [ouvrir](https://www.reichelt.com/ch/en/shop/product/fuse_6_3x32mm_3a_slow-blow_313-242005) |
+| [ ] | 10 | **LITT 0313003.HXP** | Fusible 3 A temporisé 250 V, 6,3 × 32 mm, verre | **F116** (le 5 A trouvé le 07/12 n'est pas conforme) + réserve F101–F105 | 0.65 | [ouvrir](https://www.reichelt.com/ch/en/shop/product/fuse_6_3x32mm_3a_slow-blow_313-242005) |
 | [ ] | 2 | **LITT 0313007.HXP** | Fusible 7 A temporisé 250 V, verre | Réserve F112 | 1.28 | [ouvrir](https://www.reichelt.com/ch/en/shop/product/fuse_6_3x32mm_7a_slow-blow_313-242006) |
-| [ ] | 2 | **ESKA 632.026** | Fusible 8 A rapide, 6,3 × 32 mm, verre | Réserve F114 | 0.72 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/fusible_fin_6_3_x_32_mm_rapide_f_8_a_-278900) |
+| [ ] | 2 | **ESKA 632.026** | Fusible 8 A rapide, 6,3 × 32 mm, **céramique** (corps blanc, vu le 07/12 ; pas du verre) | **F114** (le T10A trouvé n'est pas conforme) + 1 de réserve | 0.72 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/fusible_fin_6_3_x_32_mm_rapide_f_8_a_-278900) |
 | [ ] | 1 | **STANNOL X32-10I** | Stylo de flux sans nettoyage, sans halogène, 10 ml | Soudure | 6.01 | [ouvrir](https://www.reichelt.com/ch/fr/shop/produit/crayon_a_flux_stannol_x32-10i_10_ml-96335) |
 
 Sur les CHF 35.02 de pièces, environ **CHF 26.60 sont des réserves**. Seuls un TIP36C (Q82), un fusible 5 A (F108) et le stylo de flux (≈ 8.50) servent à coup sûr.
@@ -75,7 +77,7 @@ Pièces comparées à la **liste des pièces A-12697-3** (manuel, p. 2-8 : `docs
 | Supports U5, U11, U15 | Aucun : puces soudées | GS 14P et GS 20P, contacts tournés, écartement 7,62 mm | ✅ |
 | F108 (groupe F106–F111) | 5 A 250 V temporisé (5731-09651-00), 3AG | KU-TR 5,0A, céramique | ✅ Même format 6,3 × 32 mm ; la céramique tient mieux un court-circuit. À remplacer par précaution (dépôt brun) |
 | F101–F105 | 3 A 250 V temporisé (5731-10356-00) | Littelfuse 0313003.HXP | ✅ 3 A exact |
-| F112, F114 | 7 A 250 V temporisé ; 8 A **32 V** rapide | Littelfuse 0313007.HXP ; ESKA 632.026 | ✅ Même calibre et même type. Le 8 A est en 250 V au lieu de 32 V : sans inconvénient |
+| F112, F114 | 7 A 250 V temporisé ; 8 A **32 V** rapide | Littelfuse 0313007.HXP ; ESKA 632.026 | ✅ Même calibre et même type. Le 8 A est en 250 V au lieu de 32 V : sans inconvénient. Manuel p. 1-52 : F114 « 8A, 32V, N.B. » (normal blow, non temporisé). **Trouvé sur la carte le 07/12 : T10A 250V**, non conforme → remplacé par l'ESKA |
 | Q91–Q98 | TIP107 | ST TIP107 (réserve) | ✅ Même référence |
 
 ## 3. À la réception des colis
@@ -98,6 +100,7 @@ Pièces comparées à la **liste des pièces A-12697-3** (manuel, p. 2-8 : `docs
 | Vitrohm 0,22 Ω 3 W de Reichelt | Remplacée par la Vishay AC01 de Farnell |
 | Ampoule de flasher × 2 | À acheter chez un revendeur de pièces de flipper (par exemple [Marco Specialties](https://www.marcospecialties.com/)) après avoir **vérifié celle en place** (probablement une #906) |
 | Alcool isopropylique (99 % si possible) | À acheter sur place (pharmacie ou droguerie), pour nettoyer le flux |
+| Fil de câblage isolé (pont J125-9 ↔ J126-8, piste de la Sol 24 brûlée, trouvée le 07/12) | **Récupération** : fil plein d'un câble Ethernet (cuivre, pas « CCA »), fil d'un cordon secteur, ou patte de 1N4007 dans une gaine. Cuivre, ≥ 0,2 mm² (idéalement 0,35–0,5 mm²), isolé |
 
 ## 5. Déjà en stock
 
