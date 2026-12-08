@@ -1,7 +1,0 @@
-
-## 17:22 | main
-Diagnostic panne sortie Sol 01 : nouveau Q82 posé dans le boîtier TO-247 (orientation OK, dos côté Q80) mais bips collecteur↔masse et résistance bleue (TP5 ≈ 0.2–0.4 Ω) ; 190 kΩ sur broche 1 après pose, donc court d'oct. lié à l'ancien Q82 ou à ses soudures ; photos rangées dans `photos/`, journal `journal-diagnostic-the-shadow.md` et carnet de bord mis à jour ; mesure ancien Q82 hors carte en attente, mesure J130-1 ↔ TP5 sans transistor non faite, rien commité.
-## 17:52 | main
-Ancien Q82 claqué (3 pattes en court-circuit, rangé avec ancien Q86 comme pièce à conviction) ; Q81 (TIP102) en diode : 444 mV sens direct, 1 785 mV au lieu de OL, jugé sain par analogie avec Q80 (1 775 mV), confirmation via journal Q71 en attente ; R150–153/R172–175 = résistances émetteur 0,22 Ω, bip normal, contrôle 200 Ω ≈ 0,4 Ω ; rien commité.
-## 18:00 | main
-Q82 remplacé (ancien claqué, pattes à raccourcir côté pistes) ; R123–R125 mesurées à 2,08 kΩ / 60 Ω / 220 Ω, identiques à leurs jumelles R120–R122 donc saines ; Q81 et Q71 jugés sains ; section C terminée sauf F108 reporté, reste nettoyage flux après achat isopropanol et Q71 optionnel ; rien commité, sauvegarde GitHub proposée mais non lancée.
