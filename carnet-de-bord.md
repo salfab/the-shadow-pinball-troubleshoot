@@ -304,3 +304,33 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - Q82 confirmé en court-circuit (bip entre les trois pattes). Impossible de passer la pince sous le boîtier pour couper : je le dessoude patte par patte et je soude le TIP36C neuf dans la foulée. Côté pistes, les soudures sont belles. Reste à vérifier le sens de montage. Photo : `photos/2026-12-08_S4_Q82-neuf_cote-soudures.jpg`. Le sens est bon. Fausse alerte au passage : des bips entre le dos du transistor et la masse, mais c'est normal ici, le dos des TIP36C est à la masse. Et surtout, la sortie Sol 01, en court-circuit depuis octobre (0,5 Ω), lit maintenant 190 kΩ comme les autres. L'ancien Q82, testé hors de la carte : ses trois pattes bipent entre elles, complètement claqué. C'était bien lui. Q81, le transistor qui le commande, est sain : il lit comme tous ses semblables. Les trois résistances de l'étage aussi : mêmes valeurs que celles de la Sol 02. Bilan de la journée : R153, Q86 et Q82 remplacés et vérifiés. Q71, le petit transistor tout au début de la chaîne, a fallu le trouver par une mesure (son repère était caché) : sain lui aussi. Prochaine étape : côté machine, chercher ce qui a pu les faire claquer.
 - Dernière photo de la soirée : les pattes de Q82 coupées, et mes demi-cercles au stylo pour repérer les pastilles à dessouder. Deux soudures nickel, celle du milieu bosselée : c'est celle reliée au grand plan de masse, qui pompe la chaleur. Je la reprends quand même ce soir : pas vraiment mieux, toujours granuleuse, même si elle couvre bien la pastille. On arrête là : nettoyage à l'alcool d'abord, et si elle reste moche, on la refait proprement à la tresse, plus chaud.
 - Pour la prochaine fois, priorité : vérifier qu'il n'y a plus de court-circuit sur la machine. Il me semble qu'après le court-circuit qui avait brûlé la piste, j'avais trouvé une cosse qui touchait directement la masse, et que je l'avais corrigée. Et que le court-circuit ne se montrait que quand certaines ampoules étaient allumées. À confirmer par des mesures. Photo : `photos/2026-12-08_S4_Q82-neuf_cote-soudures_pattes-coupees.jpg`.
+
+## Séance 5 — mercredi 9 et dimanche 13 décembre 2026 : plus de court-circuit, et la remise sous tension se prépare
+
+### Chercher la cause côté machine (9 décembre, ≈ 15 h 30 – 17 h)
+
+- Avant de rebrancher la carte réparée, une seule question : reste-t-il dans la machine de quoi la griller de nouveau ? Première référence : la terre du cordon secteur, à 1 Ω du point de masse de la fiche de l'afficheur.
+- Un souvenir me revient en cours de route : la cosse qui faisait court-circuit ne touchait peut-être pas la masse, mais **le cadre métallique autour de la vitre**. Mesure : ce cadre n'est pas relié à la terre (OL). Un court-circuit contre lui ne se verrait donc pas avec une mesure à la terre, mais il pouvait relier deux cosses entre elles. On mesure donc les deux.
+- Toute la matrice des lampes, colonnes et rangées, plateau et caisse : OL vers la terre comme vers le cadre. Avec un piège : une ampoule grillée ou absente cache le point entre l'ampoule et sa diode. On le contourne en mesurant en mode diode depuis les rangées : rien non plus.
+- La Sol 24 (le Mini Drop Bank, les quatre cibles tout en haut du mini-playfield) : 7,5 Ω, stable même en bougeant le chariot dans tous les sens. Ni masse ni lampe à proximité. Petite correction de mon souvenir : ce dont je suis sûr, c'est que **F103 a fondu au moment où la bille sortait du mini-playfield**. Peut-être quand le jeu remontait les cibles, pas forcément pendant une animation de lampes.
+- La Sol 01, la bobine du plongeur : 4,2 Ω, isolée de la masse. Fiches et câbles sains.
+
+### Fin de la section D et contrôles de la carte (13 décembre, ≈ 18 h)
+
+- Les deux sorties du moteur du chariot : OL. **Côté machine, plus aucun court-circuit trouvé.** La cause des pannes reste non prouvée : on ne l'a pas reproduite hors tension.
+- Sur la carte : la sortie Sol 01 lit 193 kΩ (j'avais d'abord lu « OL », mais j'étais sur le mauvais calibre). Q86 sans pont, et la masse de la carte à 0,7 Ω de la terre, carte vissée.
+- J'avais besoin de voir où on en était. On a fait la liste fermée de ce qui restait avant de rallumer, puis rédigé la remise sous tension progressive (section E du journal) : d'abord la logique sans 50 V, puis le 50 V seul, puis l'éclairage, les lampes, et enfin la Sol 01 toute seule.
+
+### Préparer la première mise sous tension (13 décembre, ≈ 22 h 40 – 23 h)
+
+- L'afficheur cache en partie la carte et ses câbles sont trop courts pour le poser à côté. Solution : je le replie hors de ses rails, écran face en bas sur un isolant. On n'a pas besoin de l'écran pour la toute première étape.
+- F112, le fusible de tout le 50 V des bobines (7 A, temporisé), est retiré. Sans lui, pas de 50 V du tout sur la carte. Les cinq fusibles des branches restent en place : la barrière, ce sont les fiches des bobines, toutes débranchées.
+- Un fusible que personne n'avait jamais regardé : celui du **filtre secteur**, sous un bouchon « FUSE » à baïonnette (il faut appuyer en tournant). Bussmann MDL 5 A temporisé : c'est la bonne valeur pour une machine en 230 V.
+- En passant, sur la carte de l'afficheur, un condensateur 150 µF au bout roussi, près d'un radiateur. Ni gonflé, ni coulé : sans doute la chaleur. À surveiller quand l'écran rallumera.
+- Les fiches d'entrée sont branchées (J101, J102, J104, J112, J113, J114, J115). Il reste à brancher la fiche de l'afficheur et le câble du panneau des haut-parleurs (à identifier avant). Ensuite : la première mise sous tension, sans 50 V.
+
+### Photos de la séance
+
+- `photos/2026-12-13_S5_Q82-probable_cote-soudures_apres-reprise.jpg`
+- `photos/2026-12-13_S5_porte-fusible-secteur_T5A.jpg`
+- `photos/2026-12-13_S5_carte-afficheur_condensateur-150uF-bruni.jpg`

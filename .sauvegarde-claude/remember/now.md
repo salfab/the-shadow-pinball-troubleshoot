@@ -1,0 +1,3 @@
+
+## 23:27 | main
+Séance diagnostic the-shadow pinball (E0, machine hors tension): F112 retiré, fiches J101–J115 branchées sauf afficheur et bobines/lampes débranchés, panneau afficheur replié; ajout séance 5 au carnet de bord et état en tête de `journal-diagnostic-the-shadow.md`; photos Q82, porte-fusible secteur et condensateur roussi rangées dans `photos`; pinces crocodile ajoutées à `liste-achats.md`, méthode ruban adhésif (pointe noire sur vis Power Driver, 0,7 Ω de la terre) ajoutée au protocole E2; sauvegarde GitHub non lancée, en attente de confirmation utilisateur.

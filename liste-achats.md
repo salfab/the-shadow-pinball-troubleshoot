@@ -99,6 +99,7 @@ Pièces comparées à la **liste des pièces A-12697-3** (manuel, p. 2-8 : `docs
 | Diodes 1N4004 | Les 24 1N4007 du tiroir les remplacent |
 | Vitrohm 0,22 Ω 3 W de Reichelt | Remplacée par la Vishay AC01 de Farnell |
 | Ampoule de flasher × 2 | À acheter chez un revendeur de pièces de flipper (par exemple [Marco Specialties](https://www.marcospecialties.com/)) après avoir **vérifié celle en place** (probablement une #906) |
+| **Pinces crocodile pour cordons de multimètre** (adaptateurs à visser ou à enfoncer sur les pointes, ou cordons à pinces ; fiches 4 mm, catégorie de sécurité CAT II ou mieux) | **Avant E2 (13/12)** : fixer la pointe noire sur TP5 et mesurer d'une seule main sous tension (TP6 ≈ 70 V). À acheter en magasin d'électronique ou de bricolage ; vérifier le diamètre des fiches du multimètre |
 | Alcool isopropylique (99 % si possible) | À acheter sur place (pharmacie ou droguerie), pour nettoyer le flux |
 | Fil de câblage isolé (pont J125-9 ↔ J126-8, piste de la Sol 24 brûlée, trouvée le 07/12) | **Récupération** : fil plein d'un câble Ethernet (cuivre, pas « CCA »), fil d'un cordon secteur, ou patte de 1N4007 dans une gaine. Cuivre, ≥ 0,2 mm² (idéalement 0,35–0,5 mm²), isolé |
 
