@@ -352,7 +352,7 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 
 - Seul problème : l'écran ne s'allume pas. La haute tension est là (+62 V, −105 V, −120 V), mais le +5 V et le +12 V manquent. La carte de l'afficheur tournait « en fantôme », à 2 V, alimentée par les fils de données de la CPU. Sa petite LED s'allumait quand même, faiblement, ce qui nous a trompés un moment.
 - Mon intuition : il manque J116. Claude penchait pour J117, d'après une étiquette « fronton » du schéma. Je branche J116 : **l'écran s'allume.**
-- Le fin mot, je l'ai demandé moi-même : c'était documenté. La page 3-28 du manuel, dans le dépôt depuis le début, indique que J117 alimente l'afficheur. Mes étiquettes, posées il y a une dizaine d'années, sont simplement décalées par rapport au manuel. Sans conséquence : J116, J117 et J118 sont reliées en parallèle sur la carte.
+- Le fin mot, je l'ai demandé moi-même : c'était documenté. La page 3-28 du manuel, dans le dépôt depuis le début, indique que J117 alimente l'afficheur. Mes étiquettes, posées il y a une dizaine d'années, ne suivent pas la numérotation du manuel. Et le compte n'y est pas : j'ai une fiche à 3 fils et deux à 2 fils, là où le manuel en annonce deux à 3 fils et une à 2 fils. À éclaircir avant de brancher le plateau. Sans conséquence : J116, J117 et J118 sont reliées en parallèle sur la carte.
 - Ce que j'en retiens : une étiquette de schéma ne dit pas où va vraiment un câble. Il faut lire d'abord la documentation qu'on a déjà. Et une LED témoin allumée ne prouve pas qu'une alimentation est bonne.
 
 ### Une dernière surprise avant E2
@@ -360,6 +360,12 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - En relisant le schéma : J104, que l'on croyait être une entrée, envoie en fait le 50 V alternatif à la carte des flippers, après F112. Remettre F112 alimenterait donc aussi les flippers. Elle sera débranchée pour E2.
 - On s'arrête là. F112 est remis en place ce soir, et J104 débranchée dans la foulée. E2 (le 50 V, seul) demain.
 - Et non, je ne réordonne pas mes fiches pour coller au manuel : électriquement ça ne change rien, et ce serait autant d'occasions de se tromper en pleine remise sous tension. Si je le fais, ce sera à la toute fin.
+
+### Et une vis perdue
+
+- En fin de soirée, une question mécanique : la cage en fil qui amène la bille au mini-playfield me semble décalée, et une bille passe même à côté. Une discussion Pinside explique que sa sortie doit tomber centrée entre les cibles, mini-playfield vissé en position basse.
+- Et là, je me rends compte que je n'ai jamais remis la vis à oreilles qui tient le mini-playfield. Introuvable. Pas question de relever le plateau sans elle, ni de rallumer sans être sûr qu'elle ne traîne pas sur une carte.
+- D'après Pinside, l'originale (02-5142) est rare comme des dents de poule, et d'autres propriétaires la remplacent par une vis ordinaire avec une rondelle en caoutchouc. Reste à connaître le filetage, que rien ne documente. Au pied à coulisse : 4,2 mm à l'intérieur de la colonnette. Une vis 8-32 empruntée à un poteau du mini-playfield (4,02 mm) y passe sans accrocher. Ce sera donc très probablement du 10-32.
 
 ### Photos de la séance
 
