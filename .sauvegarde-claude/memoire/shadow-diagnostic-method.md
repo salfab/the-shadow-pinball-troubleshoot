@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 67a0b140-c89f-4ca5-be8f-b924fa2c867f
-  modified: 2026-11-01T12:53:13.483Z
+  modified: 2026-12-14T20:50:55.064Z
 ---
 
 For the Bally The Shadow (1994, WPC-S) Power Driver diagnosis, guide exactly one manipulation or measurement per message (where, how, how to interpret), then wait for the result. Off-power checks first, account for charged capacitors, and never suggest powering on before the pre-reconnection checklist is done. Treat the user's recollections as uncertain, never as confirmed diagnoses, and contradict them when evidence requires. Answer in French.
@@ -23,3 +23,7 @@ The user's multimeter is manual-ranging and reads millivolts in diode mode. Its 
 **How to apply:** start each session by reading `journal-diagnostic-the-shadow.md` (project root) and the `docs/` and `photos/` folders next to it (manual pages, A-12697 schematic, user photos); update the journal after each significant step (measurement table, hypothesis status, next step). The manual's fuse table swaps F104 and F105 (the Power Driver schematic is right: F104 → J107-2 Red-Brown, F105 → J107-3 Red-Black) and its solenoid table has errors (Sol 08 is on Red-Black), so map coil supplies by measurement.
 
 - Annotated images: send them with SendUserFile (display render). A markdown image link `![...](photos/...)` does not show for the user (seen 2026-11-05).
+- PIL is not installed (checked 2026-12-14): crop, rotate and annotate with System.Drawing from PowerShell instead. The scanned PDFs (A-12697 schematic in `docs/`, WPC schematics 16-9473-1 from PinWiki) hold CCITT G4 images: extract them with a small Python script that wraps each stream in a TIFF header, then open them with System.Drawing. pdftoppm is missing, so Read cannot render them.
+- Before saying which harness or plug feeds what, read `docs/manuel-the-shadow/3-27` to `3-29` first (this machine's PD connector pin list, e.g. J117 → J606 display power), then ask about the user's own plug labels. Generic WPC schematics and schematic labels (« B.B. », « CAB ») can differ from the machine. Never state that the user swapped or misplugged something on documentation alone: on 2026-12-14 the user objected (« Pourquoi est-ce que tu me dis que j'ai inversé J116 et J117 ? »). Their labels from ~10 years ago are offset from the manual: their « J116 » = manual J117 (display), their 2-wire « J117 » ≈ manual J118. J116/J117/J118 are in parallel on the PD, so this is harmless.
+- A dimly lit indicator LED does not prove a supply. On 2026-12-14, D10 on the display controller lit at about 2 V of « phantom » power fed back through the CPU data lines. Measure the voltage instead.
+- The user sometimes runs a step on their own (did E1 on 2026-12-14 before the E0 checks were confirmed). At the end of a session, leave the machine in a state that is safe for any next power-on, and ask for results before moving on.

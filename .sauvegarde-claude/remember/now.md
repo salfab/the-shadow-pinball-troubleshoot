@@ -1,3 +1,5 @@
 
-## 23:27 | main
-Séance diagnostic the-shadow pinball (E0, machine hors tension): F112 retiré, fiches J101–J115 branchées sauf afficheur et bobines/lampes débranchés, panneau afficheur replié; ajout séance 5 au carnet de bord et état en tête de `journal-diagnostic-the-shadow.md`; photos Q82, porte-fusible secteur et condensateur roussi rangées dans `photos`; pinces crocodile ajoutées à `liste-achats.md`, méthode ruban adhésif (pointe noire sur vis Power Driver, 0,7 Ω de la terre) ajoutée au protocole E2; sauvegarde GitHub non lancée, en attente de confirmation utilisateur.
+## 21:35 | main
+Rebranchement de J116 (et non J117, supposé à tort) allume l'écran du DMD, et l'erreur est corrigée dans `journal-diagnostic-the-shadow.md`; en attente : tension TP2 sous charge et vérif dans les schémas du faisceau alim de l'écran, non encore faite.
+## 21:50 | main
+Session diagnostic pinball The Shadow : E1 validée (+5 V/+12 V à l'écran, TP2 à 5 V, CPU démarre) ; J116/J117/J118 corrigées comme décalage d'étiquettes (pas d'inversion, branchées en parallèle) ; J104 identifiée comme sortie 50 V vers carte flippers J901 ; E2 reportée à demain, cordon débranché, F112 à remettre avec J104 débranchée, TP6 à mesurer (~70 V attendus) ; carnet de bord mis à jour.

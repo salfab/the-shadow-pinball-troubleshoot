@@ -334,3 +334,37 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - `photos/2026-12-13_S5_Q82-probable_cote-soudures_apres-reprise.jpg`
 - `photos/2026-12-13_S5_porte-fusible-secteur_T5A.jpg`
 - `photos/2026-12-13_S5_carte-afficheur_condensateur-150uF-bruni.jpg`
+
+## Lundi 14 décembre 2026 — première mise sous tension (≈ 20 h – 21 h 50)
+
+### Finir la préparation
+
+- Dernier doute avant d'allumer : dans quel sens va la nappe de l'écran ? Je voulais une preuve sur un schéma, pas sur une vieille photo. On a trouvé en ligne le recueil de schémas WPC (sur PinWiki) : sur le connecteur de la carte de commande de l'afficheur, toutes les broches paires sont à la masse, les impaires portent les signaux. Côté écran, l'embase a un cadre détrompeur, et le « 1 » sérigraphié est du côté du fil rouge. C'est bon dans les deux sens.
+
+### E1 : la logique, sans 50 V
+
+- J'allume. Ni fumée, ni odeur, ni crépitement. Juste le « pop » des haut-parleurs.
+- Sur la Power Driver, 4 LED allumées. LED2 et LED3 ne sont même pas montées sur ma carte : on en attend donc 5. La manquante, LED1, est le témoin du +12 V des contacts. Mais TP3 mesure bien 12 V : seul le témoin est mort.
+- La carte CPU démarre normalement : deux LED quelques secondes, puis celle du milieu qui clignote.
+- Les tensions : 5 V (TP2), 15 V (TP1, non régulé, à vide), 21,5 V (TP7), 17,8 V (TP8), et 0,1 V sur TP6, puisque F112 est retiré. Tout est bon.
+
+### L'écran qui restait noir
+
+- Seul problème : l'écran ne s'allume pas. La haute tension est là (+62 V, −105 V, −120 V), mais le +5 V et le +12 V manquent. La carte de l'afficheur tournait « en fantôme », à 2 V, alimentée par les fils de données de la CPU. Sa petite LED s'allumait quand même, faiblement, ce qui nous a trompés un moment.
+- Mon intuition : il manque J116. Claude penchait pour J117, d'après une étiquette « fronton » du schéma. Je branche J116 : **l'écran s'allume.**
+- Le fin mot, je l'ai demandé moi-même : c'était documenté. La page 3-28 du manuel, dans le dépôt depuis le début, indique que J117 alimente l'afficheur. Mes étiquettes, posées il y a une dizaine d'années, sont simplement décalées par rapport au manuel. Sans conséquence : J116, J117 et J118 sont reliées en parallèle sur la carte.
+- Ce que j'en retiens : une étiquette de schéma ne dit pas où va vraiment un câble. Il faut lire d'abord la documentation qu'on a déjà. Et une LED témoin allumée ne prouve pas qu'une alimentation est bonne.
+
+### Une dernière surprise avant E2
+
+- En relisant le schéma : J104, que l'on croyait être une entrée, envoie en fait le 50 V alternatif à la carte des flippers, après F112. Remettre F112 alimenterait donc aussi les flippers. Elle sera débranchée pour E2.
+- On s'arrête là. F112 est remis en place ce soir, et J104 débranchée dans la foulée. E2 (le 50 V, seul) demain.
+- Et non, je ne réordonne pas mes fiches pour coller au manuel : électriquement ça ne change rien, et ce serait autant d'occasions de se tromper en pleine remise sous tension. Si je le fais, ce sera à la toute fin.
+
+### Photos de la séance
+
+- `photos/2026-12-14_S5_nappe-afficheur_cote-controleur-J603.jpg`
+- `photos/2026-12-14_S5_nappe-afficheur_cote-ecran-P2.jpg`
+- `photos/2026-12-14_S5_E1_PD-sous-tension_3-LED.jpg`
+- `photos/2026-12-14_S5_E1_fronton-sous-tension_5-LED.jpg`
+- `photos/2026-12-14_S5_E1_carte-afficheur_D10-allumee.jpg`
