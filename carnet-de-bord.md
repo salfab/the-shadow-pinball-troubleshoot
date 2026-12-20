@@ -366,6 +366,8 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - En fin de soirée, une question mécanique : la cage en fil qui amène la bille au mini-playfield me semble décalée, et une bille passe même à côté. Une discussion Pinside explique que sa sortie doit tomber centrée entre les cibles, mini-playfield vissé en position basse.
 - Et là, je me rends compte que je n'ai jamais remis la vis à oreilles qui tient le mini-playfield. Introuvable. Pas question de relever le plateau sans elle, ni de rallumer sans être sûr qu'elle ne traîne pas sur une carte.
 - D'après Pinside, l'originale (02-5142) est rare comme des dents de poule, et d'autres propriétaires la remplacent par une vis ordinaire avec une rondelle en caoutchouc. Reste à connaître le filetage, que rien ne documente. Au pied à coulisse : 4,2 mm à l'intérieur de la colonnette. Une vis 8-32 empruntée à un poteau du mini-playfield (4,02 mm) y passe sans accrocher. Ce sera donc très probablement du 10-32.
+- Commande passée le 15/12 sur AliExpress : une 10-32 et une 10-24, par sécurité. Et le 20/12… je retrouve la vis originale, dans l'outlane droite, cachée sous un plastique. Les deux autres feront des rechanges.
+- La cage, elle, ne sort toujours pas centrée entre les cibles, comme sur les photos de Pinside. Piste du fil : une rondelle posée sur un plastique au lieu d'en dessous, au pied du poteau arrière.
 
 ### Photos de la séance
 
@@ -374,3 +376,19 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - `photos/2026-12-14_S5_E1_PD-sous-tension_3-LED.jpg`
 - `photos/2026-12-14_S5_E1_fronton-sous-tension_5-LED.jpg`
 - `photos/2026-12-14_S5_E1_carte-afficheur_D10-allumee.jpg`
+
+## Dimanche 20 décembre 2026 — la vis retrouvée, et l'enquête de la cage
+
+- La vis à oreilles était dans l'outlane droite, cachée sous un plastique. Revissée. Les deux vis commandées feront des rechanges.
+- Mais la cage qui amène la bille au mini-playfield ne sort toujours pas centrée entre les cibles. Ce n'était donc pas la vis.
+- Le manuel ne détaille ni les colonnes ni les rondelles de la cage. Le fil Pinside parle d'une colonne avant un peu plus haute que l'arrière.
+- Les photos de mon démontage d'avril 2014 ont tranché un point : à l'un des deux pieds de la cage, il y avait une colonne à base lisse, filetée aux deux bouts, qui traverse le plateau avec un écrou dessous. Aujourd'hui, à sa place, une colonne creuse tenue par des vis. J'ai dû l'échanger au remontage avec une colonne d'ailleurs, que je n'ai pas encore retrouvée.
+- Plan B si elle reste introuvable : caler la cage avec des rondelles, une à la fois, jusqu'à ce que la sortie tombe entre la cible du coin et la suivante.
+- En passant sous le plateau : plusieurs vis manquantes (dont une patte du support de la bobine du Mini Drop Bank) et l'écrou d'une glissière métallique près de la cage. À remettre avant les essais de bobines et avant de jouer.
+
+### Photos de la séance
+
+- `photos/2026-12-20_S5_mini-playfield_cage-fixations_1.jpg` à `_6_boucle-sur-plastique.jpg`
+- `photos/2026-12-20_S5_mini-playfield_cage-colonne-filetage-interieur.jpg`
+- `photos/2014-04-13_demontage_cage-mini-playfield_avant-nettoyage.jpg`, `photos/2014_demontage_colonnes-cage_base-lisse.jpg`
+- `photos/2026-12-20_S5_dessous-plateau_vis-manquantes_1.jpg` à `_5.jpg`
