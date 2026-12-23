@@ -6,6 +6,7 @@ Dépôt **privé** : sauvegarde du diagnostic de la Power Driver (A-12697-3) et 
 |---|---|
 | Journal technique : mesures, hypothèses, checklist | `journal-diagnostic-the-shadow.md` |
 | Carnet de bord : récit des séances, futur article | `carnet-de-bord.md` |
+| Base de connaissances : points à traiter, pannes connues et premiers contrôles | `base-de-connaissances.md` |
 | Manuel complet en PDF (183 pages, reconstitué depuis la version en ligne de Planetary Pinball) | `docs/manuel-the-shadow/manuel-The-Shadow_16-50032-101_complet.pdf` |
 | Pages utiles du manuel, schémas, théorie WPC | `docs/` |
 | Photos et images annotées | `photos/` |

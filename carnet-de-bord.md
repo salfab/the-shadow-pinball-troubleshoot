@@ -392,3 +392,21 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 - `photos/2026-12-20_S5_mini-playfield_cage-colonne-filetage-interieur.jpg`
 - `photos/2014-04-13_demontage_cage-mini-playfield_avant-nettoyage.jpg`, `photos/2014_demontage_colonnes-cage_base-lisse.jpg`
 - `photos/2026-12-20_S5_dessous-plateau_vis-manquantes_1.jpg` à `_5.jpg`
+
+## Mercredi 23 décembre 2026 — le 50 V est de retour
+
+- Contrôle hors tension d'abord : cage du mini-playfield déposée, rien qui traîne, plateau redescendu.
+- Pointe noire scotchée sur une vis de la carte, une seule main pour mesurer : 5 V sur TP2, puis 72 V sur TP6. Trente secondes après l'extinction, il ne reste presque rien.
+- Le 50 V qui alimente les bobines est donc présent, sans aucune bobine branchée pour l'instant. Prochaine étape : le 12 V du plateau, puis l'éclairage général.
+- L'éclairage général revient : une fiche allume la tête, l'autre le plateau. Une page du manuel annonçait l'inverse, une autre donnait raison à la machine. Moralité : le manuel se contredit, il faut recouper.
+- Un petit « ding » dans les haut-parleurs au démarrage. D'après le manuel, un seul bip veut dire que la carte son va bien.
+- L'écran plasma, lui, couine quand il s'allume, comme une roue de caddie mal huilée. À surveiller.
+- Les fentes à pièces de la porte s'éclairent aussi. Mais la moitié haute de la tête restait noire. Fusible, ampoules, fils : tout bipait. Et au rallumage, tout s'est allumé. Sans doute un mauvais contact, au fusible F107 ou à la fiche J120, réveillé par les pointes du multimètre.
+- Premier passage dans le menu de test. Les capteurs optiques du plateau répondent, ceux des quatre cibles tombantes aussi. Une cible restait enfoncée sans raison : c'était mon multimètre, posé sur le mini-playfield.
+- Le seum du jour : en remettant le panneau de l'écran, j'ai marqué le plexiglas que j'avais fait faire sur mesure.
+- Fin de séance. À la reprise : resserrer les clips du fusible F107, puis essayer chaque contact à la main.
+
+### Photos de la séance
+
+- `photos/2026-12-23_S5_E3_GI_tete_moitie-haute-eteinte.jpg`
+- `photos/2026-12-23_S5_E3_GI_plateau-allume.jpg`
