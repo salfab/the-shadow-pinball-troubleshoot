@@ -8,12 +8,10 @@ metadata:
   modified: 2026-12-23T19:06:19.949Z
 ---
 
-Les câbles de l'afficheur sont trop courts : panneau en place, l'écran se voit mais le bas de la Power Driver est caché ; panneau sorti, c'est l'inverse. Plan proposé le 23/12/2026, en deux déposes, que l'utilisateur a demandé de mémoriser :
+Les câbles de l'afficheur sont trop courts : panneau en place, l'écran se voit mais le bas de la Power Driver est caché ; panneau sorti, c'est l'inverse. Plan révisé le 25/12/2026, accepté par l'utilisateur (« je préfère prendre le risque […] plutôt que de remettre le panneau 2 fois de suite ») :
 
-1. **Panneau sorti** : resserrer les clips de F107 (rappel demandé, à faire avant tout rallumage), mesurer les lampes hors tension, brancher J134–J138.
-2. **Panneau en place** : finir les contacts dans T.1, tester les lampes dans le menu.
-3. **Panneau sorti** : rebrancher les bobines, un groupe à la fois, en vérifiant sans écran que rien ne colle à l'allumage. Plan à réévaluer avant cette étape.
-4. **Panneau en place** : tester les bobines et le moteur dans le menu (T.4).
+1. **Panneau sorti (état laissé le 25/12)** : finir tous les groupes de bobines à l'allumage, sans écran. Sol 01 à 16 faites ; restent J126 et J122 avec F103, puis flashers de la tête et flippers.
+2. **Panneau remis une seule fois** : lampes, éclairage général, contacts et bobines dans le menu de test.
 
 **Why:** chaque dépose risque de rayer le plexiglas sur mesure, déjà marqué le 23/12/2026, et les allers-retours agacent l'utilisateur.
 

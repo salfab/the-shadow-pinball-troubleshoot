@@ -410,3 +410,21 @@ Aucune bobine trop basse, donc aucune ne peut griller un transistor.
 
 - `photos/2026-12-23_S5_E3_GI_tete_moitie-haute-eteinte.jpg`
 - `photos/2026-12-23_S5_E3_GI_plateau-allume.jpg`
+
+## Vendredi 25 décembre 2026 — le lanceur ne colle plus (≈ 16 h – 17 h 50)
+
+- On commence par le fusible F107 : clips en bon état, un petit coup pour les resserrer, et toute la tête s'éclaire. Le mauvais contact était bien là.
+- Avant de brancher les lampes, on vérifie que leurs fils ne touchent ni le 12 V ni le 5 V. Rien. Quatre fiches plus tard, le plateau clignote pour la première fois, et les transistors restent froids.
+- Le panneau d'écran est encore sorti : autant en profiter pour les bobines, plutôt que de le démonter une fois de plus. Tout est contrôlé hors tension, un seul fusible alimente les sept premières bobines, main sur l'interrupteur.
+- **Le lanceur claque quelques secondes après l'allumage, puis revient.** En octobre, il restait collé dès l'allumage. Le fusible est intact et le transistor remplacé est froid.
+- Fausse alerte ensuite : une broche lit dix fois moins que ses voisines. Le schéma montre pourtant deux montages identiques. L'explication était dans ma main : le multimètre n'était pas sur le même calibre. À travers une diode, la valeur change avec le calibre.
+- Deuxième groupe : la porte rouge du Sanctum et les déviateurs s'animent. Rien ne reste collé, rien ne chauffe.
+- Une erreur corrigée au passage : la bobine au support mal vissé n'est pas celle des mini-cibles, mais celle du déviateur gauche. Plusieurs bobines portent la même référence.
+- On s'arrête avant le dernier groupe, celui de la piste brûlée et de mon premier pont de fil. Mieux vaut l'attaquer reposé.
+
+### Photos de la séance
+
+- `photos/2026-12-25_S6_J134-J135-J136-J138_branchees.jpg`
+- `photos/2026-12-25_S6_J107_F103-F105-retires.jpg`, `photos/2026-12-25_S6_J130_branchee.jpg`
+- `photos/2026-12-25_S6_J127_branchee_F105-remis.jpg`
+- `photos/2026-12-25_annotee_schema_J127-broches-8-9.png` (le schéma de la fausse alerte)
